@@ -109,25 +109,21 @@ app.use(express.urlencoded({ limit: '100mb', extended: true }));
 // Database Connection
 const connectDB = require('./config/database');
 
-// Routes
-app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/products', require('./routes/productRoutes'));
-app.use('/api/categories', require('./routes/categoryRoutes'));
-app.use('/api/hero-slides', require('./routes/heroSlideRoutes'));
-app.use('/api/cart', require('./routes/cartRoutes'));
-app.use('/api/orders', require('./routes/orderRoutes'));
-app.use('/api/users', require('./routes/userRoutes'));
-app.use('/api/reviews', require('./routes/reviewRoutes'));
-app.use('/api/questions', require('./routes/questionRoutes'));
-app.use('/api/location', require('./routes/locationRoutes'));
+// Routes (support both /api/* and root /* for seamless proxy & direct client compatibility)
+app.use(['/api/auth', '/auth'], require('./routes/authRoutes'));
+app.use(['/api/products', '/products'], require('./routes/productRoutes'));
+app.use(['/api/categories', '/categories'], require('./routes/categoryRoutes'));
+app.use(['/api/hero-slides', '/hero-slides'], require('./routes/heroSlideRoutes'));
+app.use(['/api/cart', '/cart'], require('./routes/cartRoutes'));
+app.use(['/api/orders', '/orders'], require('./routes/orderRoutes'));
+app.use(['/api/users', '/users'], require('./routes/userRoutes'));
+app.use(['/api/reviews', '/reviews'], require('./routes/reviewRoutes'));
+app.use(['/api/questions', '/questions'], require('./routes/questionRoutes'));
+app.use(['/api/location', '/location'], require('./routes/locationRoutes'));
 
 // Health Check Route
-app.get('/', (req, res) => {
-  res.status(200).json({ message: 'Shop Karo API is running' });
-});
-
-app.get('/api/health', (req, res) => {
-  res.status(200).json({ message: 'Server is running' });
+app.get(['/', '/api', '/api/health', '/health'], (req, res) => {
+  res.status(200).json({ message: 'Shop Karo API is running', status: 'healthy' });
 });
 
 // Error Handling Middleware

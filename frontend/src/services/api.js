@@ -1,7 +1,20 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL
-  || '/backend';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/backend').trim();
+const normalizeApiBaseUrl = (url) => {
+  if (!url) return '/backend';
+  const trimmed = url.replace(/\/+$/, '');
+  if (trimmed === '/backend' || trimmed.endsWith('/api') || trimmed.endsWith('/backend')) {
+    return trimmed;
+  }
+  // If an external URL like https://xyz.onrender.com is provided without /api, attach /api
+  if (/^https?:\/\//i.test(trimmed)) {
+    return `${trimmed}/api`;
+  }
+  return trimmed;
+};
+
+const API_BASE_URL = normalizeApiBaseUrl(rawApiUrl);
 
 const USE_BACKEND_AUTH_API = import.meta.env.VITE_USE_BACKEND_AUTH_API === 'true'
   || import.meta.env.VITE_USE_SERVERLESS_AUTH_API === 'false'

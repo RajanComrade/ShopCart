@@ -93,8 +93,9 @@ const getOrderById = async (req, res) => {
     }
 
     // Check authorization
-    const user = await User.findById(req.user.id);
-    if (order.user._id.toString() !== req.user.id && user.role !== 'admin') {
+    const orderUserId = order.user?._id?.toString() || order.user?.toString();
+    const isAdmin = req.user?.role === 'admin';
+    if (orderUserId !== req.user.id && !isAdmin) {
       return res.status(403).json({ error: 'Not authorized' });
     }
 

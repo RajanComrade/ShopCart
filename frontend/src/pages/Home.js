@@ -90,6 +90,7 @@ function Home() {
   }, [searchParams]);
 
   useEffect(() => {
+    if (!heroSlides.length) return undefined;
     const interval = setInterval(() => {
       setCurrentSlide((previous) => (previous + 1) % heroSlides.length);
     }, 5000);
@@ -97,6 +98,7 @@ function Home() {
   }, [heroSlides.length]);
 
   useEffect(() => {
+    if (!heroSlides.length) return;
     setCurrentSlide((current) => current % heroSlides.length);
   }, [heroSlides.length]);
 

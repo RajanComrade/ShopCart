@@ -77,6 +77,7 @@ const toHeroForm = (slide) => ({
 
 const AdminDashboard = () => {
   const { user, token } = useAuthStore();
+  const isAdmin = user?.role === "admin";
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [heroSlides, setHeroSlides] = useState([]);
@@ -401,7 +402,6 @@ const AdminDashboard = () => {
     setMessage("");
   };
 
-  const isAdmin = user?.role === "admin";
   const navButtonClass = (section) => (
     activeSection === section
       ? "rounded-md bg-emerald-50 px-3 py-2 text-left text-emerald-800"

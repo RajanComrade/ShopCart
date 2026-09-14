@@ -70,7 +70,7 @@ function Profile() {
                 ['Name', user?.name],
                 ['Email', user?.email],
                 ['Phone', user?.phone],
-                ['Address', user?.address ? `${user.address.street}, ${user.address.city}, ${user.address.state} ${user.address.zipCode}` : 'Not added'],
+                ['Address', user?.address ? [user.address.street, user.address.city, user.address.state, user.address.zipCode].filter(Boolean).join(', ') || 'Not added' : 'Not added'],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-md bg-slate-50 p-3 sm:p-4">
                   <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{label}</p>
@@ -85,7 +85,7 @@ function Profile() {
         ) : (
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             <TextField label="Name" name="name" value={formData.name || ''} onChange={handleChange} fullWidth />
-            <TextField label="Email" name="email" value={formData.email || ''} onChange={handleChange} fullWidth />
+            <TextField label="Email" name="email" value={formData.email || ''} disabled helperText="Email cannot be changed directly" fullWidth />
             <TextField label="Phone" name="phone" value={formData.phone || ''} onChange={handleChange} fullWidth />
             <TextField label="Street" value={formData.address?.street || ''} onChange={(event) => handleAddressChange('street', event.target.value)} fullWidth />
             <TextField label="City" value={formData.address?.city || ''} onChange={(event) => handleAddressChange('city', event.target.value)} fullWidth />

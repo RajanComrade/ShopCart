@@ -19,13 +19,15 @@ const createSellerAndProducts = async () => {
       sellerId = sellerExists._id;
       console.log('✅ Using existing seller user');
     } else {
-      const salt = await bcryptjs.genSalt(10);
-      const hashedPassword = await bcryptjs.hash('seller123', salt);
       const seller = await User.create({
         name: 'Shop Karo Store',
         email: 'seller@shopkaro.com',
+        username: 'admin',
         phone: '+91-9999999999',
-        password: hashedPassword
+        password: 'seller123',
+        role: 'admin',
+        emailVerified: true,
+        verificationStatus: 'verified'
       });
       sellerId = seller._id;
       console.log('✅ Created seller user');

@@ -3,7 +3,9 @@ import axios from 'axios';
 const API_BASE_URL = import.meta.env.VITE_API_URL
   || '/backend';
 
-const USE_BACKEND_AUTH_API = import.meta.env.VITE_USE_BACKEND_AUTH_API === 'true';
+const USE_BACKEND_AUTH_API = import.meta.env.VITE_USE_BACKEND_AUTH_API === 'true'
+  || import.meta.env.VITE_USE_SERVERLESS_AUTH_API === 'false'
+  || !import.meta.env.VITE_USE_SERVERLESS_AUTH_API;
 
 const authEndpoint = (backendPath, serverlessPath) => (
   USE_BACKEND_AUTH_API ? backendPath : serverlessPath
@@ -91,6 +93,7 @@ export const productsAPI = {
 export const locationAPI = {
   search: (query) => api.get('/location/search', { params: { q: query } }),
   reverse: async (lat, lon) => {
+    const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;
     const rawApiUrl = import.meta.env.VITE_OPENWEATHER_REVERSE_GEO_API_URL;
     const apiUrl = rawApiUrl ? rawApiUrl.replace(/^http:/, 'https:') : null;
 

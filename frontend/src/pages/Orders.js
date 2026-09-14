@@ -71,7 +71,7 @@ function Orders() {
 
               <div className="mt-4 text-sm text-slate-600">
                 <strong className="text-slate-950">Shipping To: </strong>
-                {order.shippingAddress.street}, {order.shippingAddress.city}, {order.shippingAddress.state} {order.shippingAddress.zipCode}
+                {[order.shippingAddress?.street, order.shippingAddress?.city, order.shippingAddress?.state, order.shippingAddress?.zipCode].filter(Boolean).join(', ') || 'Address not specified'}
               </div>
             </article>
           ))}

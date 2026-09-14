@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const bcryptjs = require('bcryptjs');
 const dotenv = require('dotenv');
 const User = require('../models/User');
 
@@ -21,7 +20,9 @@ const createAdminUser = async () => {
       username: 'admin',
       phone: '+91-1234567890',
       password: 'seller123', // This will be hashed by the pre-save hook
-      role: 'admin'
+      role: 'admin',
+      emailVerified: true,
+      verificationStatus: 'verified'
     });
 
     await adminUser.save();

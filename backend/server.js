@@ -76,7 +76,11 @@ const isAllowedOrigin = (origin) => {
 
   const normalizedOrigin = normalizeOrigin(origin);
 
-  if (allowedOrigins.has(normalizedOrigin) || isDevelopmentOrigin(normalizedOrigin)) {
+  if (
+    allowedOrigins.has(normalizedOrigin)
+    || isDevelopmentOrigin(normalizedOrigin)
+    || /^https:\/\/([a-zA-Z0-9_-]+\.)*vercel\.app$/.test(normalizedOrigin)
+  ) {
     return true;
   }
 

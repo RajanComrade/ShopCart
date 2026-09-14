@@ -41,14 +41,22 @@ export const useAuthStore = create((set) => ({
 const loadCartFromStorage = () => {
   try {
     const saved = localStorage.getItem('cart');
-    return saved ? JSON.parse(saved) : [];
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item) => item && item.product && typeof item.product === 'object' && item.product._id);
   } catch {
     return [];
   }
 };
 
 const calculateTotalPrice = (items) => {
-  return items.reduce((total, item) => total + (item.product.price * item.quantity), 0);
+  if (!Array.isArray(items)) return 0;
+  return items.reduce((total, item) => {
+    const price = Number(item?.product?.price) || 0;
+    const qty = Number(item?.quantity) || 1;
+    return total + (price * qty);
+  }, 0);
 };
 
 const saveCartToStorage = (items) => {
@@ -66,15 +74,21 @@ export const useCartStore = create((set, get) => ({
   totalPrice: calculateTotalPrice(initialCartItems),
 
   addItem: (product, quantity) => {
+    if (!product || !product._id) return;
+    const addQty = Number(quantity) || 1;
     set((state) => {
-      const existingItem = state.items.find((item) => item.product._id === product._id);
-      if (existingItem) {
-        existingItem.quantity += quantity;
+      const existingIndex = state.items.findIndex((item) => item.product?._id === product._id);
+      let newItems;
+      if (existingIndex > -1) {
+        newItems = state.items.map((item, index) =>
+          index === existingIndex
+            ? { ...item, quantity: item.quantity + addQty }
+            : item
+        );
       } else {
-        state.items.push({ product, quantity });
+        newItems = [...state.items, { product, quantity: addQty }];
       }
-      const totalPrice = state.items.reduce((total, item) => total + item.product.price * item.quantity, 0);
-      const newItems = [...state.items];
+      const totalPrice = calculateTotalPrice(newItems);
       saveCartToStorage(newItems);
       return { items: newItems, totalPrice };
     });
@@ -82,22 +96,22 @@ export const useCartStore = create((set, get) => ({
 
   removeItem: (productId) => {
     set((state) => {
-      const items = state.items.filter((item) => item.product._id !== productId);
-      const totalPrice = items.reduce((total, item) => total + item.product.price * item.quantity, 0);
+      const items = state.items.filter((item) => item.product?._id !== productId);
+      const totalPrice = calculateTotalPrice(items);
       saveCartToStorage(items);
       return { items, totalPrice };
     });
   },
 
   updateQuantity: (productId, quantity) => {
+    const newQty = Math.max(1, Number(quantity) || 1);
     set((state) => {
-      const item = state.items.find((item) => item.product._id === productId);
-      if (item) {
-        item.quantity = quantity;
-      }
-      const totalPrice = state.items.reduce((total, item) => total + item.product.price * item.quantity, 0);
-      saveCartToStorage(state.items);
-      return { items: [...state.items], totalPrice };
+      const items = state.items.map((item) =>
+        item.product?._id === productId ? { ...item, quantity: newQty } : item
+      );
+      const totalPrice = calculateTotalPrice(items);
+      saveCartToStorage(items);
+      return { items, totalPrice };
     });
   },
 
@@ -110,7 +124,10 @@ export const useCartStore = create((set, get) => ({
 const loadWishlistFromStorage = () => {
   try {
     const saved = localStorage.getItem('wishlist');
-    return saved ? JSON.parse(saved) : [];
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item) => item && item._id);
   } catch {
     return [];
   }
@@ -127,13 +144,14 @@ const saveWishlistToStorage = (items) => {
 export const useWishlistStore = create((set, get) => ({
   items: loadWishlistFromStorage(),
 
-  isWishlisted: (productId) => get().items.some((product) => product._id === productId),
+  isWishlisted: (productId) => get().items.some((product) => product?._id === productId),
 
   toggleItem: (product) => {
+    if (!product || !product._id) return;
     set((state) => {
-      const exists = state.items.some((item) => item._id === product._id);
+      const exists = state.items.some((item) => item?._id === product._id);
       const items = exists
-        ? state.items.filter((item) => item._id !== product._id)
+        ? state.items.filter((item) => item?._id !== product._id)
         : [product, ...state.items];
       saveWishlistToStorage(items);
       return { items };
@@ -142,7 +160,7 @@ export const useWishlistStore = create((set, get) => ({
 
   removeItem: (productId) => {
     set((state) => {
-      const items = state.items.filter((item) => item._id !== productId);
+      const items = state.items.filter((item) => item?._id !== productId);
       saveWishlistToStorage(items);
       return { items };
     });

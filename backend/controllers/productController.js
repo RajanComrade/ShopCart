@@ -51,6 +51,10 @@ const getProductById = async (req, res) => {
 // Create product (Admin/Seller only)
 const createProduct = async (req, res) => {
   try {
+    if (req.user.role !== 'admin' && req.user.role !== 'seller') {
+      return res.status(403).json({ error: 'Only admins or sellers can create products' });
+    }
+
     const {
       name,
       description,

@@ -9,17 +9,23 @@ const createAdminUser = async () => {
     await mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true });
     console.log('✅ Connected to MongoDB');
 
+    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@shopkaro.com').trim().toLowerCase();
+    const adminPassword = process.env.ADMIN_PASSWORD || 'seller123';
+    const adminName = process.env.ADMIN_NAME || 'Shop Karo Store';
+    const adminPhone = process.env.ADMIN_PHONE || '+91-1234567890';
+    const adminUsername = (process.env.ADMIN_USERNAME || 'admin').trim().toLowerCase();
+
     // Delete existing admin if any
-    await User.deleteOne({ email: 'seller@shopkaro.com' });
-    console.log('✅ Cleared old admin user');
+    await User.deleteOne({ email: adminEmail });
+    console.log(`✅ Cleared old admin user (${adminEmail})`);
 
     // Create admin user
     const adminUser = new User({
-      name: 'Shop Karo Store',
-      email: 'seller@shopkaro.com',
-      username: 'admin',
-      phone: '+91-1234567890',
-      password: 'seller123', // This will be hashed by the pre-save hook
+      name: adminName,
+      email: adminEmail,
+      username: adminUsername,
+      phone: adminPhone,
+      password: adminPassword, // This will be hashed by the pre-save hook
       role: 'admin',
       emailVerified: true,
       verificationStatus: 'verified'
@@ -27,8 +33,8 @@ const createAdminUser = async () => {
 
     await adminUser.save();
     console.log('✅ Admin user created successfully!');
-    console.log('Email: seller@shopkaro.com');
-    console.log('Password: seller123');
+    console.log(`Email: ${adminEmail}`);
+    console.log(`Username: ${adminUsername}`);
     console.log('Role: admin');
 
     mongoose.connection.close();

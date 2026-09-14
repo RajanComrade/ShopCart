@@ -468,8 +468,7 @@ const AdminDashboard = () => {
 
         {!isAdmin && (
           <Alert severity="warning" className="!mt-5">
-            Login with the admin account to add, edit, or delete products.
-            <strong> Email:</strong> seller@shopkaro.com <strong>Password:</strong> seller123
+            Please log in with an administrator account to add, edit, or delete products and manage settings.
           </Alert>
         )}
 

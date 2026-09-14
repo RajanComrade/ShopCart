@@ -47,10 +47,17 @@ const changePassword = async (req, res) => {
   }
 };
 
+const isAuthorizedAdmin = (user) => {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  const configuredAdminEmail = (process.env.ADMIN_EMAIL || process.env.ADMIN_NOTIFICATION_EMAIL || '').trim().toLowerCase();
+  return Boolean(configuredAdminEmail && user.email?.toLowerCase() === configuredAdminEmail);
+};
+
 // Get pending users for verification (Admin only)
 const getPendingUsers = async (req, res) => {
   try {
-    if (req.user.role !== 'admin' && req.user.email !== 'seller@shopkaro.com') {
+    if (!isAuthorizedAdmin(req.user)) {
       return res.status(403).json({ error: 'Only admin can access this' });
     }
 
@@ -71,7 +78,7 @@ const getPendingUsers = async (req, res) => {
 // Verify user (Admin only)
 const verifyUser = async (req, res) => {
   try {
-    if (req.user.role !== 'admin' && req.user.email !== 'seller@shopkaro.com') {
+    if (!isAuthorizedAdmin(req.user)) {
       return res.status(403).json({ error: 'Only admin can access this' });
     }
 

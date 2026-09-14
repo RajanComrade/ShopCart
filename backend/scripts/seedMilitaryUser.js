@@ -51,7 +51,7 @@ async function seedMilitaryUser() {
     console.log(`  Verification Status: ${newUser.verificationStatus}`);
     console.log('');
     console.log('Next Steps:');
-    console.log('  1. Login as admin: seller@shopkaro.com / seller123');
+    console.log(`  1. Login as admin: ${process.env.ADMIN_EMAIL || 'seller@shopkaro.com'}`);
     console.log('  2. Click "🎖️ Verify" button');
     console.log('  3. Find "Capt. Rajesh Kumar" in pending list');
     console.log('  4. Click "✅ Approve & Verify"');

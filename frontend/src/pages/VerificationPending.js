@@ -48,8 +48,8 @@ export function VerificationPendingContent({ email, variant = 'page', onLogin, o
         </div>
         <div className="rounded-lg bg-slate-50 p-4">
           <h2 className="font-bold text-slate-950">Contact Admin</h2>
-          <p className="mt-3 text-sm text-slate-600">Email: <strong>seller@shopkaro.com</strong></p>
-          <p className="text-sm text-slate-600">Phone: <strong>+91-9999999999</strong></p>
+          <p className="mt-3 text-sm text-slate-600">Email: <strong>{import.meta.env.VITE_ADMIN_CONTACT_EMAIL || 'support@shopkaro.com'}</strong></p>
+          <p className="text-sm text-slate-600">Phone: <strong>{import.meta.env.VITE_ADMIN_CONTACT_PHONE || '+91-1800-123-456'}</strong></p>
         </div>
       </div>
 

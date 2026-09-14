@@ -13,24 +13,30 @@ const createSellerAndProducts = async () => {
     await mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true });
     console.log('✅ Connected to MongoDB');
 
-    // Create a default seller user
-    const sellerExists = await User.findOne({ email: 'seller@shopkaro.com' });
+    const adminEmail = (process.env.ADMIN_EMAIL || 'seller@shopkaro.com').trim().toLowerCase();
+    const adminPassword = process.env.ADMIN_PASSWORD || 'seller123';
+    const adminName = process.env.ADMIN_NAME || 'Shop Karo Store';
+    const adminPhone = process.env.ADMIN_PHONE || '+91-9999999999';
+    const adminUsername = (process.env.ADMIN_USERNAME || 'admin').trim().toLowerCase();
+
+    // Create a default seller/admin user
+    const sellerExists = await User.findOne({ email: adminEmail });
     if (sellerExists) {
       sellerId = sellerExists._id;
-      console.log('✅ Using existing seller user');
+      console.log(`✅ Using existing seller/admin user (${adminEmail})`);
     } else {
       const seller = await User.create({
-        name: 'Shop Karo Store',
-        email: 'seller@shopkaro.com',
-        username: 'admin',
-        phone: '+91-9999999999',
-        password: 'seller123',
+        name: adminName,
+        email: adminEmail,
+        username: adminUsername,
+        phone: adminPhone,
+        password: adminPassword,
         role: 'admin',
         emailVerified: true,
         verificationStatus: 'verified'
       });
       sellerId = seller._id;
-      console.log('✅ Created seller user');
+      console.log(`✅ Created seller/admin user (${adminEmail})`);
     }
 
     await Product.deleteMany({});

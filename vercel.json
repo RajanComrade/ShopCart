@@ -29,7 +29,7 @@
     },
     {
       "src": "^/backend/(.*)$",
-      "dest": "https://shop-cart-vgf2.onrender.com/api/$1"
+      "dest": "https://canteen-99pw.onrender.com/api/$1"
     },
     {
       "src": "^/assets/(.*)$",

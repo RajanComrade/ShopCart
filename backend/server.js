@@ -154,10 +154,12 @@ app.use((req, res) => {
 const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
-  connectDB().then(() => {
+  connectDB().then((conn) => {
     const server = app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-      console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+      console.log(`🚀 Backend Server running on port ${PORT}`);
+      console.log(`🌿 MongoDB Connected successfully to database: ${conn.name}`);
+      console.log(`✨ Canteen Webapp is now LIVE! Open http://localhost:3000 in your browser`);
+      console.log(`ℹ️  (Yeh terminal aise hi rahega kyunki server live chal raha hai. Ise close mat karna)`);
     });
 
     server.on('error', (error) => {

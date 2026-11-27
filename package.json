@@ -5,8 +5,8 @@
   "main": "backend/server.js",
   "scripts": {
     "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
-    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm start\"",
-    "start": "concurrently \"cd backend && npm start\" \"cd frontend && npm start\"",
+    "dev": "concurrently --kill-others-on-fail \"cd backend && npm run dev\" \"node scripts/wait-for-backend.js && cd frontend && npm start\"",
+    "start": "concurrently --kill-others-on-fail \"cd backend && npm start\" \"node scripts/wait-for-backend.js && cd frontend && npm start\"",
     "backend": "cd backend && npm run dev",
     "frontend": "cd frontend && npm start",
     "build": "cd frontend && npm run build"
